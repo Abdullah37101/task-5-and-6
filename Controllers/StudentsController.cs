@@ -31,7 +31,7 @@ public class StudentsController(StudentsAffairsDbContext studentsAffairsDbContex
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult> Post([FromBody] CreateStudentRequest createStudentRequest)
     {
-        if (_studentsAffairsDbContext.Students.Any(s => s.Name == createStudentRequest.Name))
+        if (await _studentsAffairsDbContext.Students.AnyAsync(s => s.Name == createStudentRequest.Name))
             return Conflict($"Student with name '{createStudentRequest.Name}' already exists.");
 
         await _studentsAffairsDbContext.Students.AddAsync(createStudentRequest
@@ -50,11 +50,11 @@ public class StudentsController(StudentsAffairsDbContext studentsAffairsDbContex
     public async Task<ActionResult> Update([FromRoute] int id, 
         [FromBody] UpdateStudentRequest updateStudentRequest)
     {
-        if (!_studentsAffairsDbContext.Students.Any(s => s.Id == id))
+        if (!await _studentsAffairsDbContext.Students.AnyAsync(s => s.Id == id))
             return NotFound();
 
-        if (_studentsAffairsDbContext.Students
-            .Any(s => s.Name == updateStudentRequest.Name && s.Id != id))
+        if (await _studentsAffairsDbContext.Students
+            .AnyAsync(s => s.Name == updateStudentRequest.Name && s.Id != id))
             return Conflict($"Student with name '{updateStudentRequest.Name}' already exists.");
 
 

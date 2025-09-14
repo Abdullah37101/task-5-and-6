@@ -99,9 +99,8 @@ public class BaseController<TEntity> : ControllerBase
 
         if (entity is null)
             return NotFound();
-
-        if (_studentsAffairsDbContext.Set<TEntity>()
-            .Any(e => EF.Property<string>(e, "Name") == EF.Property<string>(updateEntityRequest, "Name") && EF.Property<int>(e, "Id") != id))
+        if (await _studentsAffairsDbContext.Set<TEntity>()
+            .FirstOrDefaultAsync(e => EF.Property<string>(e, "Name") == EF.Property<string>(updateEntityRequest, "Name") && EF.Property<int>(e, "Id") != id) is not null)
             return Conflict($"Entity with name '{EF.Property<string>(updateEntityRequest, "Name")}' already exists.");
 
         foreach (PropertyInfo propertyInfo in typeof(TEntity).GetProperties())
