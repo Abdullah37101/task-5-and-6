@@ -1,0 +1,10 @@
+﻿global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using Tasks5And6.Models;
+global using Tasks5And6.Data;
+global using System.ComponentModel.DataAnnotations;
+global using System.Diagnostics;
+global using Tasks5And6.Responses;
+global using Tasks5And6.Requests.Student;
+global using Mapster;
+global using System.Reflection;
